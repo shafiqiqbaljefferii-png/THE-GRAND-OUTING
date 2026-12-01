@@ -11,7 +11,7 @@ A premium, responsive front-end preview for a community outing and activity plat
 - Reduced-motion support
 
 ## Publish with GitHub Pages
-A GitHub Actions workflow is included at `.github/workflows/pages.yml`.
+A GitHub Actions workflow is included at `.github/workflows/pages.yml`. The repository name is `THE-GRAND-OUTING` (without a trailing period), so the expected project URL is `https://shafiqiqbaljefferii-png.github.io/THE-GRAND-OUTING/`.
 1. Open **Settings → Pages**.
 2. Under **Build and deployment → Source**, select **GitHub Actions**.
 3. The workflow deploys the root website files after each push to `main`, or when manually started from the Actions tab.
