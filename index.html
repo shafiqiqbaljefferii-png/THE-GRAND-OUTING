@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="THE GRAND OUTING — a place to plan experiences, discover activities and make memories together.">
+  <title>THE GRAND OUTING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#lobby" aria-label="The Grand Outing home"><span class="brand-mark">G</span><span>THE GRAND <b>OUTING</b></span></a>
+    <div class="top-actions"><span class="status"><i></i> COMMUNITY SPACE</span><button class="icon-btn" id="languageButton" aria-label="Switch language">EN</button></div>
+  </header>
+
+  <main>
+    <section class="view active" id="lobby">
+      <div class="hero">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">A LITTLE ESCAPE. A LOT OF MEMORIES.</p>
+          <h1>Make time<br>for <em>living.</em></h1>
+          <p class="hero-text">Discover places, plan meaningful outings and bring good people together.</p>
+          <a class="button button-light" href="#activities">Explore experiences <span>↗</span></a>
+        </div>
+        <div class="hero-art reveal">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="sun-disc"></div><div class="art-caption"><span>01 / 04</span><b>THE ART OF GOING OUT</b></div>
+          <div class="art-stamp">GO<br>BEYOND<br>ROUTINE</div>
+        </div>
+      </div>
+      <div class="section-heading reveal"><div><p class="eyebrow">THE COMMUNITY</p><h2>Good plans start here.</h2></div><span class="muted">01 — WELCOME</span></div>
+      <div class="feature-grid">
+        <article class="feature-card reveal"><span class="card-index">01</span><div class="feature-symbol">✳</div><h3>Find your next plan</h3><p>Browse curated ideas and community activities.</p></article>
+        <article class="feature-card reveal"><span class="card-index">02</span><div class="feature-symbol">⌁</div><h3>Bring people together</h3><p>Share an idea and invite others to join.</p></article>
+        <article class="feature-card reveal"><span class="card-index">03</span><div class="feature-symbol">◌</div><h3>Keep the memories</h3><p>Make ordinary days worth remembering.</p></article>
+      </div>
+    </section>
+
+    <section class="view" id="activities">
+      <div class="page-intro"><p class="eyebrow">DISCOVER / 02</p><h1>Find your<br><em>next experience.</em></h1><p>Ideas for a day well spent.</p></div>
+      <div class="toolbar"><div class="filter-row" id="filters"><button class="filter active" data-filter="all">All ideas</button><button class="filter" data-filter="food">Food & drink</button><button class="filter" data-filter="explore">Explore</button><button class="filter" data-filter="relax">Slow days</button></div><button class="button button-dark" id="newActivity">＋ Suggest an idea</button></div>
+      <div class="activity-grid" id="activityGrid">
+        <article class="activity-card" data-category="food"><div class="activity-image image-food"><span>01 / TASTE</span><b>GOOD FOOD.<br>GOOD COMPANY.</b></div><div class="activity-info"><div><h3>Food trail</h3><p>Try somewhere new and make an evening of it.</p></div><span class="tag">FOOD</span></div></article>
+        <article class="activity-card" data-category="explore"><div class="activity-image image-city"><span>02 / WANDER</span><b>TAKE THE<br>SCENIC ROUTE.</b></div><div class="activity-info"><div><h3>City wander</h3><p>Discover a new corner of your town.</p></div><span class="tag">EXPLORE</span></div></article>
+        <article class="activity-card" data-category="relax"><div class="activity-image image-calm"><span>03 / UNWIND</span><b>LET THE DAY<br>MOVE SLOWLY.</b></div><div class="activity-info"><div><h3>Slow afternoon</h3><p>A relaxed catch-up, coffee and conversation.</p></div><span class="tag">RELAX</span></div></article>
+      </div>
+      <p class="notice">These are starter ideas. Community submissions and live bookings are not connected yet.</p>
+    </section>
+
+    <section class="view" id="chat">
+      <div class="page-intro"><p class="eyebrow">CONVERSATIONS / 03</p><h1>Stay in<br><em>the loop.</em></h1><p>A quiet corner for updates and ideas.</p></div>
+      <div class="empty-panel"><span class="empty-icon">⌁</span><h2>Your conversations start here.</h2><p>Live member-to-member messaging will be available when a secure backend is connected.</p><button class="button button-dark" id="chatInfo">View project status</button></div>
+    </section>
+
+    <section class="view" id="settings">
+      <div class="page-intro"><p class="eyebrow">PREFERENCES / 04</p><h1>Make it<br><em>your space.</em></h1><p>Choose how the experience feels.</p></div>
+      <div class="settings-panel"><div class="setting-row"><div><b>Appearance</b><p>Quiet monochrome theme</p></div><span class="setting-value">DARK / LIGHT</span></div><div class="setting-row"><div><b>Language</b><p>Interface language</p></div><select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="id">Bahasa Indonesia</option></select></div><div class="setting-row"><div><b>Privacy</b><p>No account or personal data is collected in this preview.</p></div><span class="setting-value">LOCAL PREVIEW</span></div></div>
+    </section>
+
+    <section class="view" id="profile">
+      <div class="page-intro"><p class="eyebrow">YOUR SPACE / 05</p><h1>A place for<br><em>your story.</em></h1><p>Profile features are planned for a later release.</p></div>
+      <div class="profile-panel"><div class="avatar">G</div><div><p class="eyebrow">GUEST PROFILE</p><h2>Welcome, explorer.</h2><p class="muted">Sign-in and member profiles are not active in this preview.</p></div></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="nav-link active" href="#lobby"><span>⌂</span><small>Lobby</small></a>
+    <a class="nav-link" href="#activities"><span>✳</span><small>Activities</small></a>
+    <a class="nav-link" href="#chat"><span>⌁</span><small>Chat</small></a>
+    <a class="nav-link" href="#settings"><span>⚙</span><small>Settings</small></a>
+    <a class="nav-link" href="#profile"><span>◉</span><small>Profile</small></a>
+  </nav>
+  <footer><span>THE GRAND OUTING <b>≛</b></span><span>MAKE THE DAY COUNT.</span><span>© 2026</span></footer>
+  <dialog id="ideaDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" aria-label="Close">×</button><p class="eyebrow">COMMUNITY IDEA</p><h2>Suggest an outing.</h2><label for="ideaTitle">Your idea</label><input id="ideaTitle" maxlength="70" placeholder="e.g. Sunset picnic" required><label for="ideaType">Category</label><select id="ideaType"><option value="explore">Explore</option><option value="food">Food & drink</option><option value="relax">Slow days</option></select><p class="notice">Suggestions are saved only in this browser preview.</p><button class="button button-dark" id="submitIdea" value="submit">Add idea</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
