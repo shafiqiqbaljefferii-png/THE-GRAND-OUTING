@@ -1,24 +1,26 @@
 # THE GRAND OUTING
 
-A premium, responsive front-end preview for a community outing and activity platform.
+A responsive destination-discovery and outing-community front-end hosted on GitHub Pages.
 
-## Included
-- Five-page navigation: Lobby, Activities, Chat, Settings and Profile
-- Responsive monochrome design with warm neutral accents
-- Activity category filters
-- Local-only community idea submission
-- Language preference selector
-- Reduced-motion support
+## Current pages
+- Discover: editorial destination cards and featured experiences.
+- World: interactive map, city search and approximate-location view.
+- People: sample directory with local filtering (sample profiles are fictional).
+- Experiences: curated activity categories.
+- Profile: editable local profile draft stored in the current browser only.
 
-## Publish with GitHub Pages
-A GitHub Actions workflow is included at `.github/workflows/pages.yml`. The repository name is `THE-GRAND-OUTING` (without a trailing period), so the expected project URL is `https://shafiqiqbaljefferii-png.github.io/THE-GRAND-OUTING/`.
-1. Open **Settings → Pages**.
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. The workflow deploys the root website files after each push to `main`, or when manually started from the Actions tab.
+## Run and publish
+This is a static website. Open `index.html` locally or publish the repository through GitHub Pages using the workflow at `.github/workflows/pages.yml`.
 
-## Current implementation status
-This is a front-end preview, not a production service. It does not currently include real account registration, authentication, a server/database, live chat, notifications, event booking, maps, payment processing, admin moderation or membership billing.
+Expected project URL:
+`https://shafiqiqbaljefferii-png.github.io/THE-GRAND-OUTING/`
 
-The idea-submission interaction is only a browser preview and is not shared with other visitors. Do not enter real passwords, payment details or sensitive personal information.
+## Important platform limitations
+This repository does **not** yet contain a real member-account service, server, shared database, public profile directory, live chat, notifications, event publishing/RSVP, moderation, payment processing or administrator console.
 
-Before launch as a real community platform, connect a properly secured backend, add server-side authorization and moderation, and review privacy and child-safety requirements.
+The profile editor currently saves a draft only in the same browser using local storage. It is not an account and is not visible to other visitors. People directory entries are fictional preview data. Do not enter passwords, payment details, school details, home addresses, phone numbers or live location.
+
+A production account system requires a secured backend (authentication, database, row-level access policies, email verification, account recovery, abuse reporting and moderation). Those services cannot be safely activated from a static GitHub Pages repository without connecting and configuring a backend project.
+
+## Quality checks
+A successful GitHub Pages workflow confirms deployment, not visual quality or every browser interaction. Test on mobile and desktop after each release.
