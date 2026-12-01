@@ -222,17 +222,18 @@
     });
   });
 
-  document.querySelectorAll("[data-city]").forEach(button => {
-    button.addEventListener("click", () => {
-      const name = button.dataset.city;
-      navigate("world");
-      setTimeout(() => {
-        initMap();
-        const city = cities.find(item => item.name.toLowerCase() === name.toLowerCase());
-        if (city) selectCity(city);
-        else searchPlace(name);
-      }, 140);
-    });
+  function openCity(name) {
+    navigate("world");
+    setTimeout(() => {
+      initMap();
+      const city = cities.find(item => item.name.toLowerCase() === name.toLowerCase());
+      if (city) selectCity(city);
+      else searchPlace(name);
+    }, 180);
+  }
+
+  document.querySelectorAll(".city-chips [data-city]").forEach(button => {
+    button.addEventListener("click", () => openCity(button.dataset.city));
   });
 
   const userSearch = $("userSearch");
@@ -260,15 +261,69 @@
     button.addEventListener("click", () => toast("@" + button.dataset.profile + " is a fictional preview profile. Real member profiles are not connected yet."));
   });
 
-  document.querySelectorAll(".destination").forEach(card => {
-    card.addEventListener("click", () => {
-      const cityName = card.dataset.city;
-      navigate("world");
-      setTimeout(() => {
-        initMap();
-        const city = cities.find(item => item.name === cityName);
-        if (city) selectCity(city);
-      }, 140);
-    });
+  document.querySelectorAll(".destination[data-city]").forEach(card => {
+    card.addEventListener("click", () => openCity(card.dataset.city));
   });
+
+  const profileForm = $("profileForm");
+  const profileFields = {
+    displayName: $("editDisplayName"),
+    username: $("editUsername"),
+    bio: $("editBio")
+  };
+  const profileStorageKey = "tgo.profileDraft.v1";
+
+  function renderProfileDraft(data) {
+    $("profileDisplayName").textContent = data.displayName || "Your display name";
+    $("profileHandle").textContent = data.username ? "@" + data.username + " · Profile draft" : "@yourusername · Profile draft";
+    $("profileBio").textContent = data.bio || "Your short introduction will appear here. Share your interests and the kind of experiences you enjoy.";
+  }
+
+  function loadProfileDraft() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(profileStorageKey) || "{}");
+      Object.keys(profileFields).forEach(key => {
+        if (profileFields[key]) profileFields[key].value = typeof saved[key] === "string" ? saved[key] : "";
+      });
+      renderProfileDraft(saved);
+    } catch {
+      $("profileFeedback").textContent = "This browser could not read the saved draft. You can still enter and save a new one.";
+    }
+  }
+
+  profileForm?.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = {
+      displayName: profileFields.displayName.value.trim(),
+      username: profileFields.username.value.trim().replace(/^@/, ""),
+      bio: profileFields.bio.value.trim()
+    };
+    if (data.username && !/^[A-Za-z0-9._]{3,24}$/.test(data.username)) {
+      $("profileFeedback").textContent = "Username must be 3–24 characters using letters, numbers, dots or underscores.";
+      profileFields.username.focus();
+      return;
+    }
+    if (data.displayName.length > 40 || data.bio.length > 180) {
+      $("profileFeedback").textContent = "Please shorten the display name or introduction.";
+      return;
+    }
+    try {
+      localStorage.setItem(profileStorageKey, JSON.stringify(data));
+      renderProfileDraft(data);
+      $("profileDraftStatus").textContent = "SAVED ON THIS DEVICE";
+      $("profileFeedback").textContent = "Profile draft saved on this browser only.";
+    } catch {
+      $("profileFeedback").textContent = "The browser could not save this draft. Check available device storage.";
+    }
+  });
+
+  $("resetProfile")?.addEventListener("click", () => {
+    try { localStorage.removeItem(profileStorageKey); } catch {}
+    Object.values(profileFields).forEach(field => { if (field) field.value = ""; });
+    renderProfileDraft({});
+    $("profileDraftStatus").textContent = "LOCAL DRAFT";
+    $("profileFeedback").textContent = "The local draft has been reset.";
+  });
+
+  loadProfileDraft();
 })();
