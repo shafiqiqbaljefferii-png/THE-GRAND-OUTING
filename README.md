@@ -10,13 +10,13 @@ A premium, responsive front-end preview for a community outing and activity plat
 - Language preference selector
 - Reduced-motion support
 
-## GitHub Pages
+## Publish with GitHub Pages
+A GitHub Actions workflow is included at `.github/workflows/pages.yml`.
 1. Open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Choose branch `main` and folder `/(root)`.
-4. Save and wait for GitHub Pages to finish deploying.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. The workflow deploys the root website files after each push to `main`, or when manually started from the Actions tab.
 
-## Important implementation status
+## Current implementation status
 This is a front-end preview, not a production service. It does not currently include real account registration, authentication, a server/database, live chat, notifications, event booking, maps, payment processing, admin moderation or membership billing.
 
 The idea-submission interaction is only a browser preview and is not shared with other visitors. Do not enter real passwords, payment details or sensitive personal information.
