@@ -146,10 +146,11 @@
   async function searchPlace(query) {
     const term = query.trim();
     if (!term) return;
+    // Every new search invalidates older network responses, including when the
+    // new query matches a featured city and does not need a network request.
+    const requestId = ++searchRequest;
     const localMatch = cities.find(city => (city.name + " " + city.country).toLowerCase().includes(term.toLowerCase()));
     if (localMatch) { selectCity(localMatch); return; }
-
-    const requestId = ++searchRequest;
     try {
       const response = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(term), {
         headers: {"Accept":"application/json"}
